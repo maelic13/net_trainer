@@ -1,0 +1,9 @@
+LICENSE
+README.md
+pyproject.toml
+net_trainer/__init__.py
+net_trainer.egg-info/PKG-INFO
+net_trainer.egg-info/SOURCES.txt
+net_trainer.egg-info/dependency_links.txt
+net_trainer.egg-info/requires.txt
+net_trainer.egg-info/top_level.txt
