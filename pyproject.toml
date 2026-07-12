@@ -4,32 +4,35 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "net-trainer"
-version = "0.1.0"
+version = "0.2.0"
 authors = [{name = "Miloslav Macurek"}]
-description = "Notebook-first training workspace for chess neural networks"
+description = "NNUE training workspace for the maelic chess engines (Basilisk, Rarog, Hydra, Beast, Whitespine)"
 readme = "README.md"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 dependencies = [
-    "chess~=1.11.2",
-    "keras~=3.13.0",
-    "matplotlib~=3.10.8",
-    "notebook~=7.5.5",
+    "chess>=1.11",
     "numpy>=1.26,<3",
-    "onnx~=1.20.1",
-    "tensorflow~=2.21.0",
-    "tf2onnx~=1.17.0",
-    "ruff~=0.15.7",
+    "torch>=2.4",
 ]
 
 [project.optional-dependencies]
-cuda = [
-    "tensorflow[and-cuda]~=2.21.0; sys_platform != 'win32'",
+dev = [
+    "ruff~=0.15.7",
+]
+# The pre-NNUE Keras/ONNX line (notebooks/, net_trainer/infra, net_trainer/net_inputs).
+legacy = [
+    "keras~=3.13.0",
+    "matplotlib~=3.10.8",
+    "notebook~=7.5.5",
+    "onnx~=1.20.1",
+    "tensorflow~=2.21.0",
+    "tf2onnx~=1.17.0",
 ]
 
-[tool.setuptools]
-packages = ["net_trainer"]
+[tool.setuptools.packages.find]
+include = ["net_trainer*"]
 
 [tool.ruff]
 line-length = 100
