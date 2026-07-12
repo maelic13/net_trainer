@@ -18,3 +18,5 @@ data/*
 !data/pgn/.gitkeep
 !data/txt/
 !data/txt/.gitkeep
+!data/books/
+!data/books/.gitkeep
