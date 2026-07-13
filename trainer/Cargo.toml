@@ -1,0 +1,24 @@
+[package]
+name = "net-trainer"
+version = "0.1.0"
+edition = "2021"
+description = "NNUE trainer: text -> bulletformat -> quantised .bin nets, built on bullet"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "net-trainer"
+path = "src/main.rs"
+
+[dependencies]
+# Pinned for reproducible nets; bump deliberately and re-run the conformance test.
+bullet = { git = "https://github.com/jw1912/bullet", rev = "cebc78a093d92cbc87e56cfef049184c225270b0", package = "bullet_lib" }
+
+[features]
+default = []
+# GPU training: requires the CUDA toolkit and CUDA_PATH set.
+cuda = ["bullet/cuda"]
+rocm = ["bullet/rocm"]
+metal = ["bullet/metal"]
+
+[profile.release]
+lto = true

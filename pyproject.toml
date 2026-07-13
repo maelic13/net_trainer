@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "net-trainer"
-version = "0.2.0"
+version = "0.5.0"
 authors = [{name = "Miloslav Macurek"}]
-description = "NNUE training workspace for the maelic chess engines (Basilisk, Rarog, Hydra, Beast, Whitespine)"
+description = "Engine-agnostic NNUE training pipeline (bullet-based): data tooling + reference inference"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
@@ -14,7 +14,6 @@ license-files = ["LICENSE"]
 dependencies = [
     "chess>=1.11",
     "numpy>=1.26,<3",
-    "torch>=2.4",
 ]
 
 [project.optional-dependencies]

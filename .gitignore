@@ -5,18 +5,19 @@
 .venv/
 build/
 dist/
-src/*.egg-info/
-src/**/*.egg-info/
+*.egg-info/
 __pycache__/
 *.py[cod]
 
-data/*
+# Rust (Cargo.lock is committed: reproducible trainer builds)
+target/
+
+# training runs
+trainer/checkpoints/
+tmp/
+
+# data/ keeps its directory skeleton, never the data itself
+data/**
+!data/**/
 !data/.gitkeep
-!data/evaluated/
-!data/evaluated/.gitkeep
-!data/pgn/
-!data/pgn/.gitkeep
-!data/txt/
-!data/txt/.gitkeep
-!data/books/
-!data/books/.gitkeep
+!data/**/.gitkeep

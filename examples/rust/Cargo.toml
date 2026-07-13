@@ -1,0 +1,9 @@
+[package]
+name = "nnue-conformance"
+version = "0.1.0"
+edition = "2021"
+description = "Reference NNUE implementation + conformance check (docs/nnue_format.md)"
+
+[[bin]]
+name = "conformance"
+path = "src/main.rs"

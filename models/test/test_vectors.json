@@ -1,46 +1,94 @@
 {
-  "net": "models/test/test_h16.mnn",
-  "note": "stm-POV centipawns; an engine port must reproduce these EXACTLY (integer equality)",
-  "vectors": [
+  "description": "NNUE conformance vectors; evals are centipawns, side-to-move POV, and must match integer-exactly (docs/nnue_format.md)",
+  "hidden": 32,
+  "positions": [
     {
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-      "eval_stm_cp": 43
-    },
-    {
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-      "eval_stm_cp": 129
-    },
-    {
-      "fen": "8/2k5/3p4/p2P1p2/P2P1P2/8/8/4K3 w - - 0 1",
-      "eval_stm_cp": 178
-    },
-    {
-      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
-      "eval_stm_cp": 165
-    },
-    {
-      "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
-      "eval_stm_cp": 121
-    },
-    {
-      "fen": "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
-      "eval_stm_cp": 155
+      "eval_stm_cp": -1
     },
     {
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
-      "eval_stm_cp": 43
+      "eval_stm_cp": -1
     },
     {
-      "fen": "8/8/8/8/8/5k2/8/4K2R w K - 0 1",
-      "eval_stm_cp": 435
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "eval_stm_cp": -2
     },
     {
-      "fen": "r7/8/8/8/8/5k2/8/4K3 w - - 0 1",
-      "eval_stm_cp": -578
+      "fen": "rnbqkb1r/pp1p1ppp/2p2n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 4",
+      "eval_stm_cp": -8
     },
     {
-      "fen": "2kr3r/pp3ppp/2p1bn2/q7/1b2P3/2N2N2/PPPQBPPP/2KR3R w - - 8 12",
-      "eval_stm_cp": 43
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+      "eval_stm_cp": 3
+    },
+    {
+      "fen": "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "eval_stm_cp": 1121
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR b KQkq - 0 1",
+      "eval_stm_cp": 1121
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBNR w Kkq - 0 1",
+      "eval_stm_cp": -605
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "eval_stm_cp": -27
+    },
+    {
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R b KQkq - 0 1",
+      "eval_stm_cp": 8
+    },
+    {
+      "fen": "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+      "eval_stm_cp": 44
+    },
+    {
+      "fen": "8/8/8/8/8/4k3/4p3/4K3 w - - 0 1",
+      "eval_stm_cp": -66
+    },
+    {
+      "fen": "8/5k2/8/8/8/8/1K2P3/8 w - - 0 1",
+      "eval_stm_cp": -38
+    },
+    {
+      "fen": "8/5k2/8/8/8/8/1K2P3/8 b - - 0 1",
+      "eval_stm_cp": -53
+    },
+    {
+      "fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+      "eval_stm_cp": -84
+    },
+    {
+      "fen": "q6k/8/8/8/8/8/8/K7 b - - 0 1",
+      "eval_stm_cp": -128
+    },
+    {
+      "fen": "4r3/3k4/3p4/8/3P4/3K4/8/4R3 w - - 0 1",
+      "eval_stm_cp": -15
+    },
+    {
+      "fen": "2r3k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "eval_stm_cp": -18
+    },
+    {
+      "fen": "r1bqk2r/1ppp1ppp/2n2n2/4p3/4P3/2N2N2/1PPP1PPP/R1BQK2R w KQkq - 0 1",
+      "eval_stm_cp": 2
+    },
+    {
+      "fen": "r1b2rk1/5ppp/2n5/8/8/2N5/5PPP/R1B2RK1 b - - 0 1",
+      "eval_stm_cp": 6
+    },
+    {
+      "fen": "r1bq1rk1/5ppp/2n5/8/8/2N5/5PPP/R1BQ1RK1 w - - 0 1",
+      "eval_stm_cp": 23
+    },
+    {
+      "fen": "r1bq1rk1/1p3ppp/2n2n2/8/8/2N2N2/1P3PPP/R1BQ1RK1 b - - 0 1",
+      "eval_stm_cp": 1
     }
   ]
 }

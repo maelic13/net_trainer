@@ -1,12 +1,12 @@
-"""NNUE training + inference line (chess768 perspective net, .mnn format).
+"""NNUE reference implementations (chess768 perspective net, bullet quantised.bin).
 
-Pipeline: tools/extract_nnue.py (PGN -> text) -> dataset.pack -> train
--> export (.mnn) -> verify. Engines consume .mnn per docs/mnn_format.md;
-Python engines can use `net_trainer.nnue.inference.MnnNetwork` directly.
+Training happens in the Rust trainer (trainer/, built on bullet); this package
+holds the engine-side reference: feature encoding, integer-exact numpy
+inference, and conformance-vector generation. Engines consume nets per
+docs/nnue_format.md; Python engines can use `NnueNetwork` directly.
 """
 from .features import NUM_FEATURES, board_features, feature_index
-from .inference import MnnNetwork
-from .model import QA, QB, SCALE, Nnue
+from .inference import OUTPUT_BUCKETS, QA, QB, SCALE, NnueNetwork, trunc_div
 
-__all__ = ["NUM_FEATURES", "QA", "QB", "SCALE", "MnnNetwork", "Nnue",
-           "board_features", "feature_index"]
+__all__ = ["NUM_FEATURES", "OUTPUT_BUCKETS", "QA", "QB", "SCALE", "NnueNetwork",
+           "board_features", "feature_index", "trunc_div"]

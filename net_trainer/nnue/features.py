@@ -1,7 +1,8 @@
 """chess768 perspective feature encoding — THE reference implementation.
 
 Every engine integration (Python, C++, Rust) must reproduce these indices
-exactly; `docs/mnn_format.md` documents the same rules in prose.
+exactly; `docs/nnue_format.md` documents the same rules in prose. This is
+identical to bullet's `Chess768` input (what the nets are trained with).
 
 For a given perspective P (WHITE or BLACK), each piece on the board maps to
 one feature index in [0, 768):
