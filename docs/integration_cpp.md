@@ -59,7 +59,11 @@ int evaluate(const MnnNet& net, const int16_t* acc_us, const int16_t* acc_them) 
         int a = std::clamp<int>(acc_them[i], 0, net.qa);
         s += int64_t(a) * a * net.out_w[net.h + i];
     }
-    return int((s / net.qa + net.out_b) * net.scale / (int64_t(net.qa) * net.qb));
+    // Contract: FLOORED division (Python // semantics) — plain '/' is wrong
+    // for negative evals.
+    auto fdiv = [](int64_t a, int64_t b) { return a >= 0 ? a / b : -((-a + b - 1) / b); };
+    return int(fdiv((fdiv(s, net.qa) + net.out_b) * net.scale,
+                    int64_t(net.qa) * net.qb));
 }
 ```
 

@@ -61,8 +61,10 @@ pub fn evaluate(net: &MnnNet, acc_us: &[i16], acc_them: &[i16]) -> i32 {
         let a = (acc_them[i] as i32).clamp(0, net.qa) as i64;
         s += a * a * net.out_w[net.h + i] as i64;
     }
-    ((s / net.qa as i64 + net.out_b as i64) * net.scale as i64
-        / (net.qa as i64 * net.qb as i64)) as i32
+    // Contract: FLOORED division (Python // semantics); use div_euclid,
+    // plain '/' truncates and is wrong for negative evals.
+    ((s.div_euclid(net.qa as i64) + net.out_b as i64) * net.scale as i64)
+        .div_euclid(net.qa as i64 * net.qb as i64) as i32
 }
 ```
 

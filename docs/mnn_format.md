@@ -56,10 +56,16 @@ acc[p][h] = ft_b[h] + Σ ft_w[f][h]   for f in active_features(p)   # i32
 a_us[h]   = clamp(acc[us][h],   0, QA)
 a_th[h]   = clamp(acc[them][h], 0, QA)
 s         = Σ_h a_us[h]^2 * out_w[h]  +  Σ_h a_th[h]^2 * out_w[H+h]   # i64 (or guarded i32)
-cp_stm    = (s / QA + out_b) * SCALE / (QA * QB)                       # integer division
+cp_stm    = ((s fdiv QA) + out_b) * SCALE  fdiv  (QA * QB)
 ```
 
 Notes:
+- **`fdiv` is FLOORED integer division (round toward −∞)** — Python's `//`.
+  C/C++/Rust `/` truncates toward zero and differs on negative values by 1;
+  ports must floor (for a positive divisor `b`:
+  `a >= 0 ? a/b : -((-a + b - 1)/b)`, or Rust `i64::div_euclid`). The
+  conformance vectors include a negative-eval position precisely to catch
+  this.
 - `a^2 ≤ 65 025`; with `|out_w| ≤ 32 767` a single term fits i64 comfortably;
   engines using i32 SIMD accumulation should use the standard
   `(a * out_w) * a` ordering with intermediate clamping, or widen to i64.
